@@ -1,9 +1,16 @@
 One file per ask or question, same reason as `decisions/`: git-friendly, no conflicts between two
 developers filing different items on the same day, each item's own history with `git log`.
 
-The file stays here forever, even once resolved. What moves is a row: from `OPEN-ITEMS.md`'s
-table (not yet resolved) to `OPEN-ITEMS-ARCHIVE.md`'s table (answered or done), the moment its
-status changes. Never move or rename the file itself.
+The file stays here while it's active or recently resolved. What moves immediately is a row:
+from `OPEN-ITEMS.md`'s table (not yet resolved) to `OPEN-ITEMS-ARCHIVE.md`'s table (answered or
+done), the moment its status changes. The file itself doesn't move yet, resolving something
+isn't a reason to move its file on its own.
+
+Once this folder is holding a lot of old, resolved files, sweep the oldest resolved ones into
+`open-items/archive/` (same filename, just moved), and update that row's link in
+`OPEN-ITEMS-ARCHIVE.md` to point at the new path. This is a periodic size-driven cleanup, not
+something that happens on every single resolution, don't move a file the same day it's
+resolved.
 
 File shape, name it `YYYY-MM-DD-short-title.md`:
 

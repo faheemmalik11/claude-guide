@@ -54,6 +54,12 @@ only what's true right now, overwritten each session rather than grown. The hist
 accumulate in one archive file instead becomes one dated file per session in `status/`, read only
 when someone is actually looking for what happened on a given day.
 
+`decisions/`, `open-items/` and `status/` each get their own `archive/` subfolder once they're
+holding a lot of old (superseded, long-resolved, or long-past) files: moved there, same
+filename, any index link updated to the new path. A live decision's or an item's own file never
+moves just because it's old, only once it's genuinely done with and the active folder is getting
+large enough that the sweep is worth it.
+
 `STATUS.md`, `status/`, `DECISIONS.md`, `decisions/`, `OPEN-ITEMS.md`, `OPEN-ITEMS-ARCHIVE.md`,
 and `open-items/` all stay git tracked, unlike the rest of `.dev/`. A session trusts these files
 instead of re-deriving everything from the code, so a wrong entry can poison later sessions.

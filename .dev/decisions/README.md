@@ -5,6 +5,11 @@ Never edit a file once written. A decision that changes gets a new file that sup
 one; the old file's content stays exactly as it was made, since that is what was actually true
 at the time.
 
+An active decision's file never moves. Once a decision is superseded, and this folder is
+holding a lot of old superseded files, sweep the oldest ones into `decisions/archive/` (same
+filename, just moved), and update that row's link in `DECISIONS.md`'s index to point at the new
+path. The ID stays exactly as it was, only the file's location changes.
+
 `DECISIONS.md`, one level up, is the index: ID, title, status, date, area, one row per file,
 linking to it. The index is derived from these files, not the other way round. If it ever drifts,
 rebuild it by reading every file here, don't hand-reconcile a stale row.
