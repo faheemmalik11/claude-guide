@@ -12,9 +12,12 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
 .claude/
   settings.json              the read-only permission allowlist
   skills/
+    engineering-standards/   don't assume, no comments, B1 UI copy, cover edge cases
     session-start/           reads STATUS.md and open items before work begins
     save-client-message/     saves a pasted message and pulls out asks and questions
     new-ui-component/        checks for an existing pattern/library/theme before building UI
+    database-migrations/     safe DDL on a live table, schema edge cases, indexing, RLS
+    api-design/              when to add an endpoint, errors, pagination, idempotency, auth
 .dev/
   conversation/             gitignored. one file per client message, assets alongside
   STATUS.md                 git tracked. what's true right now, overwritten each session, not appended
@@ -73,8 +76,10 @@ set up.
 2. Append this repo's `CLAUDE.md` content to the project's own `CLAUDE.md`, below its
    project-specific context.
 3. Append this repo's `.gitignore` content to the project's own `.gitignore`.
-4. Copy `.claude/skills/session-start`, `.claude/skills/save-client-message`, and
-   `.claude/skills/new-ui-component` into the project's `.claude/skills/`.
+4. Copy `.claude/skills/engineering-standards`, `.claude/skills/session-start`,
+   `.claude/skills/save-client-message`, `.claude/skills/new-ui-component`,
+   `.claude/skills/database-migrations`, and
+   `.claude/skills/api-design` into the project's `.claude/skills/`.
 5. Merge this repo's `.claude/settings.json`'s `permissions.allow` entries into the project's
    own `.claude/settings.json` (create the file if it doesn't exist, don't overwrite other keys).
    These are read-only commands only (typecheck, lint-check, test-run, a couple of browser-read
