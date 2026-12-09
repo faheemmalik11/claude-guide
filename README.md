@@ -22,11 +22,14 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
   conversation/             gitignored. one file per client message, assets alongside
   STATUS.md                 git tracked. what's true right now, overwritten each session, not appended
   status/                   git tracked. one dated file per session, the history STATUS.md no longer holds
+    archive/                git tracked. old dated status files, swept here once status/ is large
   OPEN-ITEMS.md             git tracked. index of unresolved asks and questions, one file per item in open-items/
   OPEN-ITEMS-ARCHIVE.md     git tracked. index of resolved items, the file stays in open-items/, only the row moves
   open-items/               git tracked. one file per ask or question, see open-items/README.md
+    archive/                git tracked. old resolved items, swept here once open-items/ is large
   DECISIONS.md              git tracked. index of decisions, one file per decision in decisions/
   decisions/                git tracked. one file per decision, D-NNN ids, see decisions/README.md
+    archive/                git tracked. old superseded decisions, swept here once decisions/ is large
   plans/                    gitignored
     features/<name>.md      what one feature does, written before implementing it
     workflows/<name>.md     a user journey crossing more than one feature, written only when needed
