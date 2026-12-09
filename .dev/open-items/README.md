@@ -26,3 +26,17 @@ Status is one of: new, planned, answered, done, deferred. `deferred` means known
 deliberately not being worked on yet, add a `Why deferred:` line with the reason and what would
 make it relevant again, so it doesn't get mistaken for something still awaiting an answer, and it
 stays in the live `OPEN-ITEMS.md` index, not the archive, since it isn't resolved.
+
+## When a new message is actually about an existing item
+
+Before writing a new file, check whether this is really the same ask or question coming back,
+in `OPEN-ITEMS.md` and `OPEN-ITEMS-ARCHIVE.md` both, not just the live one. If it is, don't
+create a second file for it. Append a dated update section to the existing one instead:
+
+```
+**Update YYYY-MM-DD:** what the new message adds, in context of what was already here.
+```
+
+If the match was sitting in `OPEN-ITEMS-ARCHIVE.md` (already answered or done), move its row
+back to `OPEN-ITEMS.md` with a status that reflects it's open again, the file and its history
+stay exactly where they are, only the row moves back.
