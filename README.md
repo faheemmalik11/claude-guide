@@ -33,6 +33,7 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
     demos/<name>.md         a script for showing a feature or workflow to a client, written only when needed
   daily-reports/
     YYYY-MM-DD.md            gitignored. saved once the day's client report is finalized
+  history/                  gitignored. point-in-time background material, see history/README.md
 ```
 
 ## Why it is shaped this way
