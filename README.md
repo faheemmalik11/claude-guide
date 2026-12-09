@@ -2,11 +2,18 @@
 
 Baseline for how Claude works across projects: carrying state between sessions, keeping client
 messages organized, and planning features before building them. Built here first, then copied
-into each project (alba-homes first).
+into each project.
 
 ## What this is
 
 ```
+CLAUDE.md                   the baseline rules, project-specific context goes above it
+.gitignore                  what stays local only
+.claude/
+  settings.json              the read-only permission allowlist
+  skills/
+    session-start/           reads STATUS.md and open items before work begins
+    save-client-message/     saves a pasted message and pulls out asks and questions
 .dev/
   conversation/             gitignored. one file per client message, assets alongside
   STATUS.md                 git tracked. what's true right now, overwritten each session, not appended
@@ -22,12 +29,6 @@ into each project (alba-homes first).
     demos/<name>.md         a script for showing a feature or workflow to a client, written only when needed
   daily-reports/
     YYYY-MM-DD.md            gitignored. saved once the day's client report is finalized
-
-CLAUDE.md.snippet           paste into the project's CLAUDE.md
-gitignore.snippet           paste into the project's .gitignore
-skills/
-  session-start/            reads STATUS.md and open items before work begins
-  save-client-message/      saves a pasted message and pulls out asks and questions
 ```
 
 ## Why it is shaped this way
@@ -58,15 +59,23 @@ writing to the same one.
 `conversation/` is one file per message, named by date and time, so checking the latest message
 is one directory listing and one small file read, not a scan of a growing log.
 
-## How to integrate into a project
+## Starting a brand-new project
+
+Use this repository as a template (clone it, or GitHub's "Use this template" button) and start
+working. `CLAUDE.md`, `.gitignore`, `.claude/settings.json`, `.claude/skills/`, and `.dev/` all
+arrive ready to use. Add project-specific context above the line in `CLAUDE.md`, nothing else to
+set up.
+
+## Adding to an existing project
 
 1. Copy `.dev/` into the project root.
-2. Append the contents of `CLAUDE.md.snippet` to the project's `CLAUDE.md`.
-3. Append the contents of `gitignore.snippet` to the project's `.gitignore`.
-4. Copy `skills/session-start` and `skills/save-client-message` into the project's
-   `.claude/skills/`.
-5. Merge `settings.json.snippet`'s `permissions.allow` entries into the project's
-   `.claude/settings.json` (create the file if it doesn't exist, don't overwrite other keys).
+2. Append this repo's `CLAUDE.md` content to the project's own `CLAUDE.md`, below its
+   project-specific context.
+3. Append this repo's `.gitignore` content to the project's own `.gitignore`.
+4. Copy `.claude/skills/session-start` and `.claude/skills/save-client-message` into the
+   project's `.claude/skills/`.
+5. Merge this repo's `.claude/settings.json`'s `permissions.allow` entries into the project's
+   own `.claude/settings.json` (create the file if it doesn't exist, don't overwrite other keys).
    These are read-only commands only (typecheck, lint-check, test-run, a couple of browser-read
    MCP tools), picked to stop permission prompts without approving anything that can mutate
    state. Deliberately left out: anything that runs arbitrary SQL (`psql`, `supabase db query`),

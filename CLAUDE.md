@@ -1,3 +1,9 @@
+# CLAUDE.md
+
+Project-specific context (what this project is, its stack, its conventions) goes above this
+line, written once the project actually has some. Everything below is the shared baseline from
+`claude-guide`, carried over as-is.
+
 ## Engineering standards
 Don't make assumptions. Read the real code and data before changing anything, and keep what
 already works working, a change must not disturb functionality that already works.
