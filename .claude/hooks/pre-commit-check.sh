@@ -9,13 +9,23 @@ set -uo pipefail
 INPUT="$(cat)"
 COMMAND="$(printf '%s' "$INPUT" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("tool_input",{}).get("command",""))' 2>/dev/null)"
 
-if printf '%s' "$COMMAND" | grep -qiE 'co-authored-by|anthropic|claude|generated (with|by)|🤖'; then
+printf '%s' "$COMMAND" | grep -qE '\bgit\s+commit\b' || exit 0
+
+if printf '%s' "$COMMAND" | python3 -c '
+import re, sys
+command = sys.stdin.read()
+patterns = [r"co-authored-by", r"generated\s*(with|by)", r"(?<![./])\banthropic\b", r"(?<![./])\bclaude\b", "🤖"]
+sys.exit(0 if any(re.search(p, command, re.IGNORECASE) for p in patterns) else 1)
+'; then
   echo "Commit message must not mention any bot, author, or tool. Remove that and retry with a message about the fix only." >&2
   exit 2
 fi
 
-SUBJECT="$(printf '%s' "$COMMAND" | grep -oP "(?<=-m\s)[\"'][^\"']+" | head -1)"
-SUBJECT="${SUBJECT:1}"
+SUBJECT="$(printf '%s' "$COMMAND" | python3 -c '
+import re, sys
+m = re.search(r"-m\s+[\"'"'"'](.*?)[\"'"'"']", sys.stdin.read())
+print(m.group(1) if m else "")
+')"
 if [ -n "$SUBJECT" ] && [ "${#SUBJECT}" -gt 72 ]; then
   echo "Commit subject is ${#SUBJECT} chars, keep it under 72 and about the fix only." >&2
   exit 2

@@ -2,6 +2,12 @@
 name: security-reviewer
 description: Use before a change touching authentication, authorization, payments, file handling, or anything that parses outside input goes live, to check it specifically for security issues. Does not edit code, reports findings back.
 tools: Read, Grep, Glob, Bash
+hooks:
+  PreToolUse:
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}"/.claude/hooks/deny-write-bash.sh'
 ---
 
 Check the change for, in this order:

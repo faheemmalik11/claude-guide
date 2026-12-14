@@ -3,6 +3,12 @@ name: code-reviewer
 description: Use once a change is functionally complete and before calling it done or opening a PR, to review it end to end against the actual requirement, edge cases, and whether it was really tested. Does not edit code, reports findings back.
 tools: Read, Grep, Glob, Bash
 skills: code-review
+hooks:
+  PreToolUse:
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PROJECT_DIR}"/.claude/hooks/deny-write-bash.sh'
 ---
 
 Follow `code-review`'s discipline in full: trace the change back to the plan's or open item's

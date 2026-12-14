@@ -37,6 +37,12 @@ Match the codebase's own idiom. A new function follows the naming, structure and
 already used nearby, not a different style introduced because it's the one just used elsewhere.
 Consistency inside one codebase matters more than any individual preference.
 
+Don't mark a task, plan item, or open item done on a read-through alone. Before calling it
+complete, run it through `code-review` (or the `code-reviewer` subagent for anything beyond a
+trivial change) and confirm it was actually verified, a real test run, a manual check against the
+running app, or the specific command whose output was read, not "I read it and it looks right."
+If a reviewer flags something, fix it or record why not before closing the item out.
+
 Never write a secret, API key, or credential into a comment, a log line, a commit, or a response
 back to the user, even as an example or for debugging. Reference where it lives, never its
 value.

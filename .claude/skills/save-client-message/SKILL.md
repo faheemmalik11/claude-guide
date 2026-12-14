@@ -35,7 +35,7 @@ already covers it, this is a quick scan, both are short index tables, before ass
   reflects it's open again, don't leave it sitting in the archive index while the file says
   otherwise.
 - **No match** → write a new file in `<root>/open-items/` (see `<root>/open-items/README.md` for
-  the shape), with status `new` for an ask and `open` for a question, and add its row to
+  the shape), with status `new`, whether it's an ask or a question, and add its row to
   `<root>/OPEN-ITEMS.md`'s index.
 
 If the title search is ambiguous, or the new message is too vague to tell which old item it
