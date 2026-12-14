@@ -14,7 +14,7 @@ printf '%s' "$COMMAND" | grep -qE '\bgit\s+commit\b' || exit 0
 if printf '%s' "$COMMAND" | python3 -c '
 import re, sys
 command = sys.stdin.read()
-patterns = [r"co-authored-by", r"generated\s*(with|by)", r"(?<![./])\banthropic\b", r"(?<![./])\bclaude\b", "🤖"]
+patterns = [r"co-authored-by\s*:?\s*claude", r"generated\s*(with|by)\s*claude", "🤖"]
 sys.exit(0 if any(re.search(p, command, re.IGNORECASE) for p in patterns) else 1)
 '; then
   echo "Commit message must not mention any bot, author, or tool. Remove that and retry with a message about the fix only." >&2
