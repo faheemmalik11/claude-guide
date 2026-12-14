@@ -14,9 +14,9 @@ an earlier decision does not get re-litigated or contradicted. Open a specific d
 file only if the task needs its full reasoning, the index row is usually enough to know it
 exists.
 
-Read `<root>/OPEN-ITEMS.md` and note only the rows with status `new`, `open`, or `deferred`. It
-is an index too, one row per file in `<root>/open-items/`; open an item's own file only when its
-detail is actually needed.
+Read `<root>/OPEN-ITEMS.md` and note only the rows with status `new`, `planned`, or `deferred`,
+the statuses `open-items/README.md` defines as not yet resolved. It is an index too, one row per
+file in `<root>/open-items/`; open an item's own file only when its detail is actually needed.
 
 For any claim in `STATUS.md` that matters to the current task, verify it against the actual code
 or tests rather than trusting the file. The file can go stale between sessions.

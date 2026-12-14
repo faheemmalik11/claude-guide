@@ -10,16 +10,20 @@ into each project.
 CLAUDE.md                   the baseline rules, project-specific context goes above it
 .gitignore                  what stays local only
 .claude/
-  settings.json              the read-only permission allowlist
+  settings.json              the read-only permission allowlist and the pre-commit hook
+  hooks/
+    pre-commit-check.sh      blocks git commit on failing tests, a long or bot-mentioning message
+  rules/
+    engineering-standards.md  don't assume, no comments, B1 UI copy, cover edge cases, loads at launch
   skills/
-    engineering-standards/   don't assume, no comments, B1 UI copy, cover edge cases
     session-start/           reads STATUS.md and open items before work begins
     save-client-message/     saves a pasted message and pulls out asks and questions
     new-ui-component/        checks for an existing pattern/library/theme before building UI
     database-migrations/     safe DDL on a live table, schema edge cases, indexing, RLS
     api-design/              when to add an endpoint, errors, pagination, idempotency, auth
+    code-review/             trace to the requirement, edge cases, security, what was tested
 .dev/
-  conversation/             gitignored. one file per client message, assets alongside
+  conversation/             gitignored except its own README.md. one file per client message, assets alongside
   STATUS.md                 git tracked. what's true right now, overwritten each session, not appended
   status/                   git tracked. one dated file per session, the history STATUS.md no longer holds
     archive/                git tracked. old dated status files, swept here once status/ is large
@@ -30,13 +34,14 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
   DECISIONS.md              git tracked. index of decisions, one file per decision in decisions/
   decisions/                git tracked. one file per decision, D-NNN ids, see decisions/README.md
     archive/                git tracked. old superseded decisions, swept here once decisions/ is large
-  plans/                    gitignored
+  plans/                    gitignored except its own README.md, which sets the shape below
     features/<name>.md      what one feature does, written before implementing it
     workflows/<name>.md     a user journey crossing more than one feature, written only when needed
     demos/<name>.md         a script for showing a feature or workflow to a client, written only when needed
   daily-reports/
+    README.md                git tracked. what a finished report looks like
     YYYY-MM-DD.md            gitignored. saved once the day's client report is finalized
-  history/                  gitignored. point-in-time background material, see history/README.md
+  history/                  gitignored except its own README.md, see history/README.md
 ```
 
 ## Why it is shaped this way
@@ -86,13 +91,19 @@ set up.
 2. Append this repo's `CLAUDE.md` content to the project's own `CLAUDE.md`, below its
    project-specific context.
 3. Append this repo's `.gitignore` content to the project's own `.gitignore`.
-4. Copy `.claude/skills/engineering-standards`, `.claude/skills/session-start`,
-   `.claude/skills/save-client-message`, `.claude/skills/new-ui-component`,
-   `.claude/skills/database-migrations`, and
-   `.claude/skills/api-design` into the project's `.claude/skills/`.
-5. Merge this repo's `.claude/settings.json`'s `permissions.allow` entries into the project's
-   own `.claude/settings.json` (create the file if it doesn't exist, don't overwrite other keys).
-   These are read-only commands only (typecheck, lint-check, test-run, a couple of browser-read
-   MCP tools), picked to stop permission prompts without approving anything that can mutate
-   state. Deliberately left out: anything that runs arbitrary SQL (`psql`, `supabase db query`),
-   since a glob pattern can't tell a `select` from a `delete`.
+4. Copy `.claude/rules/engineering-standards.md` into the project's `.claude/rules/`.
+5. Copy `.claude/skills/session-start`, `.claude/skills/save-client-message`,
+   `.claude/skills/new-ui-component`, `.claude/skills/database-migrations`,
+   `.claude/skills/code-review`, and `.claude/skills/api-design` into the project's
+   `.claude/skills/`.
+6. Copy `.claude/hooks/pre-commit-check.sh` into the project's `.claude/hooks/` and
+   `chmod +x` it.
+7. Merge this repo's `.claude/settings.json`'s `permissions.allow` entries and its `hooks` key
+   into the project's own `.claude/settings.json` (create the file if it doesn't exist, don't
+   overwrite other keys). The allowlist is read-only commands only (typecheck, lint-check, a
+   couple of browser-read MCP tools), picked to stop permission prompts without approving
+   anything that can mutate state. Deliberately left out: a project's test command (it can hit a
+   real API or database, not guaranteed read-only, which is why the hook runs it before a commit
+   instead) and anything that runs arbitrary SQL (`psql`, `supabase db query`), since a glob
+   pattern can't tell a `select` from a `delete`. `git commit`/`git push` are never allowlisted
+   either, so approval is always required for those regardless of what the hook decides.

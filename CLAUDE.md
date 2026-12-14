@@ -4,7 +4,7 @@ Project-specific context goes above this line, written once the project actually
 the doc, skill, or schema file that describes it, don't describe it here. Everything below is
 the shared baseline from `claude-guide`.
 
-## Engineering standards — see `.claude/skills/engineering-standards/SKILL.md`.
+## Engineering standards — always loaded from `.claude/rules/engineering-standards.md`.
 
 ## Session start — read `.dev/STATUS.md`, `.dev/DECISIONS.md`, `.dev/OPEN-ITEMS.md` (all three
 are short indexes, open a specific file under them only when needed).

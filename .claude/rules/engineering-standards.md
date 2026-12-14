@@ -1,7 +1,7 @@
----
-name: engineering-standards
-description: Standing engineering standards for every task in this repo. Load at the start of any work, before touching code.
----
+# Engineering standards
+
+Standing rules for every task in this repo, loaded at the start of every session, not just when
+a task happens to mention them.
 
 Don't make assumptions. Read the real code and data before changing anything, and keep what
 already works working, a change must not disturb functionality that already works.

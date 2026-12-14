@@ -1,8 +1,14 @@
-# Claude dev tracking, local only, not pushed
-.dev/conversation/
-.dev/plans/
-.dev/daily-reports/
-.dev/history/
+# Claude dev tracking, local only, not pushed. Each folder's own README.md stays tracked (the
+# "*" + "!" pair below, not a plain folder ignore) so the shape and rules doc still ships with
+# the template; only the real content inside is local-only.
+.dev/conversation/*
+!.dev/conversation/README.md
+.dev/plans/*
+!.dev/plans/README.md
+.dev/daily-reports/*
+!.dev/daily-reports/README.md
+.dev/history/*
+!.dev/history/README.md
 
 # STATUS.md, OPEN-ITEMS.md (and its archive), DECISIONS.md, and the decisions/ , open-items/ and
 # status/ folders all stay tracked on purpose, so a bad entry shows up as a normal diff instead
