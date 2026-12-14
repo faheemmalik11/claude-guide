@@ -41,7 +41,9 @@ Don't mark a task, plan item, or open item done on a read-through alone. Before 
 complete, run it through `code-review` (or the `code-reviewer` subagent for anything beyond a
 trivial change) and confirm it was actually verified, a real test run, a manual check against the
 running app, or the specific command whose output was read, not "I read it and it looks right."
-If a reviewer flags something, fix it or record why not before closing the item out.
+If a reviewer flags something, fix it or record why not before closing the item out. Save every
+review's result to `.dev/reviews/` per `.dev/reviews/README.md`, the files reviewed, the date and
+time, and the branch it ran on, don't let it live only in the conversation.
 
 Never write a secret, API key, or credential into a comment, a log line, a commit, or a response
 back to the user, even as an example or for debugging. Reference where it lives, never its

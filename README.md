@@ -50,6 +50,8 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
     YYYY-MM-DD.md            gitignored. saved once the day's client report is finalized
   history/                  gitignored except its own README.md, see history/README.md
   architecture/             git tracked. system overview, DB schema, module doc templates
+  reviews/                  git tracked. one file per code review, files/date/branch, see reviews/README.md
+    archive/                git tracked. old dated reviews, swept here once reviews/ is large
 ```
 
 ## Why it is shaped this way
@@ -77,11 +79,18 @@ moves just because it's old, only once it's genuinely done with and the active f
 large enough that the sweep is worth it.
 
 `STATUS.md`, `status/`, `DECISIONS.md`, `decisions/`, `OPEN-ITEMS.md`, `OPEN-ITEMS-ARCHIVE.md`,
-and `open-items/` all stay git tracked, unlike the rest of `.dev/`. A session trusts these files
-instead of re-deriving everything from the code, so a wrong entry can poison later sessions.
-Keeping them tracked means a bad write shows up as a normal diff instead of silently compounding,
-and, now that each decision or item is its own file, two developers on two machines never collide
-writing to the same one.
+`open-items/`, and `reviews/` all stay git tracked, unlike the rest of `.dev/`. A session trusts
+these files instead of re-deriving everything from the code, so a wrong entry can poison later
+sessions. Keeping them tracked means a bad write shows up as a normal diff instead of silently
+compounding, and, now that each decision, item, or review is its own file, two developers on two
+machines never collide writing to the same one.
+
+`reviews/` follows `status/`'s shape exactly: one file per event (here, per review) instead of
+one growing log, not indexed by a table since it's a historical record rather than tracked
+open work, and archived the same way once it's holding a lot of old files. `code-reviewer` and
+`security-reviewer` have no Write access on purpose, so they can't quietly skip saving their own
+report, or fix the very code they're supposed to be judging through Bash, see
+`.claude/hooks/deny-write-bash.sh`; the main session saves their report after reading it.
 
 `conversation/` is one file per message, named by date and time, so checking the latest message
 is one directory listing and one small file read, not a scan of a growing log.

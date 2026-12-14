@@ -17,6 +17,9 @@ are short indexes, open a specific file under them only when needed).
 
 ## New features — plan first in `.dev/plans/`, shape and rules in `.dev/plans/README.md`.
 
+## Code review — never mark a change done without one, save every result (files, date/time,
+branch) to `.dev/reviews/` per `.dev/reviews/README.md`.
+
 ## Documentation triggers — list this project's own code-area-to-plan mappings here once it has
 a few distinct subsystems.
 

@@ -100,4 +100,14 @@ the real test suite, a manual check against the running app, or the specific com
 output was read, the same `Tested by:` / `Result:` shape a feature's own plan file uses. "I read
 it and it looks correct" is not a substitute for "I ran it and this is what happened."
 
+## 10. Save the result
+
+Save every review, clean or not, to `.dev/reviews/` the moment it finishes, per
+`.dev/reviews/README.md`: the exact files reviewed, the date and time, the current branch
+(`git branch --show-current`), what it was traced to, the findings, and what was actually run to
+verify it. `code-reviewer` and `security-reviewer` don't have Write access, so when either one
+reports back, save their report on their behalf right after reading it, don't rely on them to do
+it and don't skip it because the report already appeared in the conversation, a conversation
+isn't a durable record.
+
 Sources: [Code Review Best Practices - The Complete Guide for Engineering Teams](https://dev.to/rahulxsingh/code-review-best-practices-the-complete-guide-for-engineering-teams-2026-52a4), [The Edge Cases Your Tests Are Missing: A Pattern Library](https://dev.to/ryu0705/the-edge-cases-your-tests-are-missing-a-pattern-library-5gf3), [Requirements Traceability for Agentic Dev Teams](https://testquality.com/requirements-traceability-agentic-teams/), [Ultimate Security Code Review Checklist for Dev Teams](https://www.softwaresecured.com/post/the-ultimate-security-code-review-checklist), [12 Common Code Review Mistakes (and How to Fix Each One)](https://aicodereview.cc/blog/common-code-review-mistakes/).

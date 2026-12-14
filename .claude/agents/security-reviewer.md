@@ -25,4 +25,6 @@ Check the change for, in this order:
 Read the actual code the change touches and whatever it calls, don't infer safety from a
 function's name. A change that doesn't touch any of the paths above doesn't need a deep pass,
 but confirm that genuinely, don't assume it from the diff's size or description. Report what was
-checked and what was found, not a bare pass or fail.
+checked and what was found, not a bare pass or fail. You have no Write access and don't save
+anything yourself; the main session saves your report to `.dev/reviews/` right after reading
+it, per `.dev/reviews/README.md`.

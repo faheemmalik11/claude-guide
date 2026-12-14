@@ -10,7 +10,7 @@
 .dev/history/*
 !.dev/history/README.md
 
-# STATUS.md, OPEN-ITEMS.md (and its archive), DECISIONS.md, and the decisions/ , open-items/ and
-# status/ folders all stay tracked on purpose, so a bad entry shows up as a normal diff instead
-# of silently poisoning the next session, and two developers writing different files never
-# collide.
+# STATUS.md, OPEN-ITEMS.md (and its archive), DECISIONS.md, and the decisions/, open-items/,
+# status/, and reviews/ folders all stay tracked on purpose, so a bad entry shows up as a normal
+# diff instead of silently poisoning the next session, and two developers writing different
+# files never collide.
