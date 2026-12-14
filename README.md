@@ -10,11 +10,18 @@ into each project.
 CLAUDE.md                   the baseline rules, project-specific context goes above it
 .gitignore                  what stays local only
 .claude/
-  settings.json              the read-only permission allowlist and the pre-commit hook
+  settings.json              the read-only permission allowlist and the hooks below
   hooks/
-    pre-commit-check.sh      blocks git commit on failing tests, a long or bot-mentioning message
+    session-init.sh          SessionStart, injects STATUS/DECISIONS/OPEN-ITEMS straight into context
+    pre-commit-check.sh      PreToolUse, blocks git commit on failing tests or a long/bot-mentioning message
+    block-dangerous.sh       PreToolUse, blocks rm -rf on / or home, and force-push over main/master
+    format-after-edit.sh     PostToolUse, runs the project's own formatter on the file just touched
   rules/
     engineering-standards.md  don't assume, no comments, B1 UI copy, cover edge cases, loads at launch
+  agents/
+    code-reviewer.md         reviews a finished change against the code-review skill, doesn't edit
+    security-reviewer.md     checks auth, injection, secrets, deserialization, doesn't edit
+    test-engineer.md         writes and runs the test a logic change or review finding needs
   skills/
     session-start/           reads STATUS.md and open items before work begins
     save-client-message/     saves a pasted message and pulls out asks and questions
@@ -81,9 +88,9 @@ is one directory listing and one small file read, not a scan of a growing log.
 ## Starting a brand-new project
 
 Use this repository as a template (clone it, or GitHub's "Use this template" button) and start
-working. `CLAUDE.md`, `.gitignore`, `.claude/settings.json`, `.claude/skills/`, and `.dev/` all
-arrive ready to use. Add project-specific context above the line in `CLAUDE.md`, nothing else to
-set up.
+working. `CLAUDE.md`, `.gitignore`, `.claude/settings.json`, `.claude/rules/`, `.claude/hooks/`,
+`.claude/agents/`, `.claude/skills/`, and `.dev/` all arrive ready to use. Add project-specific
+context above the line in `CLAUDE.md`, nothing else to set up.
 
 ## Adding to an existing project
 
@@ -96,9 +103,10 @@ set up.
    `.claude/skills/new-ui-component`, `.claude/skills/database-migrations`,
    `.claude/skills/code-review`, and `.claude/skills/api-design` into the project's
    `.claude/skills/`.
-6. Copy `.claude/hooks/pre-commit-check.sh` into the project's `.claude/hooks/` and
-   `chmod +x` it.
-7. Merge this repo's `.claude/settings.json`'s `permissions.allow` entries and its `hooks` key
+6. Copy everything in `.claude/hooks/` into the project's `.claude/hooks/` and `chmod +x` each
+   script.
+7. Copy `.claude/agents/` into the project's `.claude/agents/`.
+8. Merge this repo's `.claude/settings.json`'s `permissions.allow` entries and its `hooks` key
    into the project's own `.claude/settings.json` (create the file if it doesn't exist, don't
    overwrite other keys). The allowlist is read-only commands only (typecheck, lint-check, a
    couple of browser-read MCP tools), picked to stop permission prompts without approving

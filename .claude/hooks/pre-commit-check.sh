@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
-# PreToolUse hook on Bash: a git commit must not go through with failing
-# tests, a bot/author mention, or an overlong subject line. Exit 2 sends the
-# reason to stderr and blocks the tool call, Claude has to fix it and retry.
-# git commit/push are never in permissions.allow, so the human approval
-# prompt still fires every time regardless of what this hook decides.
+# PreToolUse hook on Bash(git commit *): a commit must not go through with
+# failing tests, a bot/author mention, or an overlong subject line. Exit 2
+# sends the reason to stderr and blocks the tool call, Claude has to fix it
+# and retry. git commit/push are never in permissions.allow, so the human
+# approval prompt still fires every time regardless of what this decides.
 set -uo pipefail
 
 INPUT="$(cat)"
 COMMAND="$(printf '%s' "$INPUT" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("tool_input",{}).get("command",""))' 2>/dev/null)"
-
-[[ "$COMMAND" == *"git commit"* ]] || exit 0
 
 if printf '%s' "$COMMAND" | grep -qiE 'co-authored-by|anthropic|claude|generated (with|by)|🤖'; then
   echo "Commit message must not mention any bot, author, or tool. Remove that and retry with a message about the fix only." >&2
