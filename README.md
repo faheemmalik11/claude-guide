@@ -49,6 +49,7 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
     README.md                git tracked. what a finished report looks like
     YYYY-MM-DD.md            gitignored. saved once the day's client report is finalized
   history/                  gitignored except its own README.md, see history/README.md
+  architecture/             git tracked. system overview, DB schema, module doc templates
 ```
 
 ## Why it is shaped this way
@@ -94,7 +95,7 @@ context above the line in `CLAUDE.md`, nothing else to set up.
 
 ## Adding to an existing project
 
-1. Copy `.dev/` into the project root.
+1. Copy `.dev/` into the project root, including the blank `.dev/architecture/` templates.
 2. Append this repo's `CLAUDE.md` content to the project's own `CLAUDE.md`, below its
    project-specific context.
 3. Append this repo's `.gitignore` content to the project's own `.gitignore`.

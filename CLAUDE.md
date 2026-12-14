@@ -20,5 +20,8 @@ are short indexes, open a specific file under them only when needed).
 ## Documentation triggers — list this project's own code-area-to-plan mappings here once it has
 a few distinct subsystems.
 
+## Architecture — system overview, DB schema, and module doc templates in `.dev/architecture/`,
+filled in once a project has enough shape to describe.
+
 ## End of session — write today's `.dev/status/YYYY-MM-DD.md`, overwrite `.dev/STATUS.md`,
 archive resolved rows in `.dev/OPEN-ITEMS.md`.
