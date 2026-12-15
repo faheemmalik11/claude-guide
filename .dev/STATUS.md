@@ -1,10 +1,13 @@
 # Status
 
-What's true right now. Read in full at every session start, so it has to stay short, overwrite
-this file each session rather than appending to it. Full session-by-session history lives in
-`status/`, one dated file per session, see `status/README.md`, consulted only when searching old
-history, not loaded by default.
+What's true right now. Read in full at every session start, so it stays an index: one row per
+piece of work, never paragraphs. Every row links to the file that holds its detail, see
+`status/README.md`. Overwrite this file at the end of each session, do not append to it.
 
-## Implemented
+Status is one of: `implemented`, `in progress`, `known issue`. A fixed known issue is deleted
+from this table, its record stays in the file it links to.
 
-## In progress
+Last updated: YYYY-MM-DD.
+
+| Date | What | Status | Detail |
+|---|---|---|---|

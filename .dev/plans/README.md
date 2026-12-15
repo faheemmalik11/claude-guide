@@ -53,7 +53,7 @@ Result: <date, pass or fail, what was seen>
 ```
 
 A feature only gets marked done in `.dev/STATUS.md` once its plan file has `Success criteria` and
-`Testing` filled in. `STATUS.md` then just says `<feature>: done, see plans/features/<feature-name>.md`,
+`Testing` filled in. `STATUS.md` then just gets an `implemented` row linking to `plans/features/<feature-name>.md`,
 the detail stays here.
 
 ## Workflow shape

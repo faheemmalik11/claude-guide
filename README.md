@@ -24,14 +24,14 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
     test-engineer.md         writes and runs the test a logic change or review finding needs
   skills/
     session-start/           reads STATUS.md and open items before work begins
-    save-client-message/     saves a pasted message and pulls out asks and questions
+    save-client-message/     saves a pasted message, links it to earlier work, pulls out asks and questions
     new-ui-component/        checks for an existing pattern/library/theme before building UI
     database-migrations/     safe DDL on a live table, schema edge cases, indexing, RLS
     api-design/              when to add an endpoint, errors, pagination, idempotency, auth
     code-review/             trace to the requirement, edge cases, security, what was tested
 .dev/
   conversation/             gitignored except its own README.md. one file per client message, assets alongside
-  STATUS.md                 git tracked. what's true right now, overwritten each session, not appended
+  STATUS.md                 git tracked. one index table with a Status column (implemented, in progress, known issue), overwritten each session, not appended
   status/                   git tracked. one dated file per session, the history STATUS.md no longer holds
     archive/                git tracked. old dated status files, swept here once status/ is large
   OPEN-ITEMS.md             git tracked. index of unresolved asks and questions, one file per item in open-items/
@@ -67,10 +67,11 @@ single growing log file is the opposite of all three, which is what this replace
 exists only so a session (or a person) can find the right file without opening every one of them;
 if it ever drifts from the files, rebuild it by reading them, it is derived, not the source.
 
-`STATUS.md` stays short on purpose, because it's read in full at every session start: it holds
-only what's true right now, overwritten each session rather than grown. The history that used to
-accumulate in one archive file instead becomes one dated file per session in `status/`, read only
-when someone is actually looking for what happened on a given day.
+`STATUS.md` stays short on purpose, because it's read in full at every session start. It is an
+index, the same way `OPEN-ITEMS.md` is: one table, one row per piece of work with a Status
+(`implemented`, `in progress`, `known issue`) and a link to the file holding the detail, overwritten
+each session rather than grown. The detail itself is one dated file per session in `status/`, read
+only when someone is actually looking for what happened on a given day.
 
 `decisions/`, `open-items/` and `status/` each get their own `archive/` subfolder once they're
 holding a lot of old (superseded, long-resolved, or long-past) files: moved there, same

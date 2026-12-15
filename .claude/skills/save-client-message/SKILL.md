@@ -22,6 +22,35 @@ If the message or doc describes a new feature, the plan for it goes in
 `<root>/plans/features/<feature>.md`, written by Claude and referencing the client's doc or
 message as the source, not a raw copy of it.
 
+Before filing anything, find out whether the message is about earlier work. Search these for the
+subject of the message, not only for matching titles:
+
+- `<root>/conversation/`, the earlier client messages and the points in them
+- `<root>/STATUS.md` and `<root>/status/`, the work already done
+- `<root>/plans/features/`
+- `<root>/DECISIONS.md` and `<root>/decisions/`, so a link to a decision is not missed and a
+  decision is not contradicted
+- both open-item indexes, as described below
+
+If one earlier message and point clearly match, add this line near the top of the new
+conversation file: `Relates to: conversation/<older file>, point <number>`. If more than one
+could match, or none clearly does, or the message has too little content to tell, do not guess.
+Save the message, then ask the user which earlier message and point it belongs to, and add the
+`Relates to:` line after they answer.
+
+If more than one open item fits the message, link the item for the newest earlier ask, and
+mention the other items in the update section so none is lost. If the items are for different
+asks and the message could mean either, do not pick, ask the user.
+
+If the link is to work that is already done, also:
+
+- append an `**Update YYYY-MM-DD:**` section to that work's file in `<root>/status/` with what
+  the new message says
+- if the message suggests the earlier fix is wrong, incomplete or broken, add a row to
+  `<root>/STATUS.md` with status `known issue`, linking to that file, and say in the report that
+  this may be a regression of earlier work
+- check the linked decision, if there is one, before proposing anything that goes against it
+
 Then check the message for any feature ask or open question. For each one found, search both
 `<root>/OPEN-ITEMS.md`'s and `<root>/OPEN-ITEMS-ARCHIVE.md`'s index tables for a title that
 already covers it, this is a quick scan, both are short index tables, before assuming it's new:
@@ -43,6 +72,7 @@ means ("about what I asked before"), open the matching item's own file and follo
 line back to the original conversation file for the full original wording before deciding,
 rather than guessing from the index title alone.
 
-Report only the filename saved, and for each ask/question: a new file added, an existing file
-updated, or an existing file reopened from the archive, or that there were no asks or questions.
-No extra summary of the message.
+Report only the filename saved, the `Relates to:` link (or that the link is unclear and a question
+is open), and for each ask/question: a new file added, an existing file updated, or an existing
+file reopened from the archive, or that there were no asks or questions. Say if earlier work may
+be a regression. No extra summary of the message.
