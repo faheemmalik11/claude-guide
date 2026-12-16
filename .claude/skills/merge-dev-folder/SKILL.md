@@ -23,17 +23,20 @@ conflicts need an answer from the user (see step 3).
 ## 2. Copy what is new
 
 Copy every file that is only in `incoming` into the same path in `mine`. Do not overwrite a file
-that already exists in `mine`. If `incoming` holds a file in `archive/` that `mine` holds outside
+that already exists in `mine`. Decisions are the exception: match them by ID, not by path (see
+step 3), because two people who took the same ID have different filenames. If `incoming` holds a file in `archive/` that `mine` holds outside
 the archive (or the other way round), keep the file where `mine` has it, the index link decides
 the final place in step 4.
 
 ## 3. Same path, different content
 
-- `decisions/` and `reviews/`: files are never edited once written, so a difference is a real
-  clash. If the same ID `D-NNN` exists on both sides with different content, two people took the
-  same number. Keep `mine` as it is. Copy the incoming file under the next free ID (highest ID
-  across both sides plus one), change the ID in its heading and filename, and fix any `D-NNN`
-  reference to it inside the incoming files you copied. Report the old and new ID.
+- `decisions/`: compare by ID `D-NNN`, not by filename. If an ID exists on both sides in files with
+  different content (the filenames will usually differ too), two people took the same number.
+  Keep `mine` as it is. Copy the incoming file under the next free ID (highest ID across both
+  sides plus one), change the ID in its heading and filename, and fix any `D-NNN` reference to it
+  inside the incoming files you copied. Report the old and new ID.
+- `reviews/`: files are never edited once written, so a same-name difference is a real clash. Keep
+  `mine`, save the incoming one under a new name with a `-2` suffix, and report it.
 - `open-items/` and `plans/`: these are updated over time. Keep the file that has the newer
   dated `Update YYYY-MM-DD:` section or the later status. If one side is plainly a superset of
   the other (same text plus extra lines), take the superset. If both sides changed, do not merge
