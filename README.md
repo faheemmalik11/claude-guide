@@ -24,6 +24,7 @@ CLAUDE.md                   the baseline rules, project-specific context goes ab
     test-engineer.md         writes and runs the test a logic change or review finding needs
   skills/
     session-start/           reads STATUS.md and open items before work begins
+    merge-dev-folder/        merges another developer's .dev folder into yours and rebuilds the indexes
     save-client-message/     saves a pasted message, links it to earlier work, pulls out asks and questions
     new-ui-component/        checks for an existing pattern/library/theme before building UI
     database-migrations/     safe DDL on a live table, schema edge cases, indexing, RLS
